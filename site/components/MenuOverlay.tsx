@@ -1,0 +1,141 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { cn } from "@/lib/cn";
+import { SECTIONS, type SectionId } from "@/content/site";
+import { pauseScroll, resumeScroll } from "@/lib/lenis";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useNav } from "@/components/NavigationProvider";
+
+type Props = { aberto: boolean; onFechar: () => void; id: string };
+
+export function MenuOverlay({ aberto, onFechar, id }: Props) {
+  const scope = useRef<HTMLDivElement>(null);
+  const listaRef = useRef<HTMLUListElement>(null);
+  const { ativa, irPara } = useNav();
+  const reduced = useReducedMotion();
+
+  // Trava a rolagem enquanto o overlay está aberto.
+  useEffect(() => {
+    if (!aberto) return;
+    pauseScroll();
+    document.body.style.overflow = "hidden";
+    return () => {
+      resumeScroll();
+      document.body.style.overflow = "";
+    };
+  }, [aberto]);
+
+  // Escape fecha; Tab circula apenas dentro dos links.
+  useEffect(() => {
+    if (!aberto) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onFechar();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focaveis = listaRef.current?.querySelectorAll<HTMLAnchorElement>("a");
+      if (!focaveis?.length) return;
+
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      const atual = document.activeElement;
+
+      if (event.shiftKey && atual === primeiro) {
+        event.preventDefault();
+        ultimo.focus();
+      } else if (!event.shiftKey && atual === ultimo) {
+        event.preventDefault();
+        primeiro.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    listaRef.current?.querySelector("a")?.focus();
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [aberto, onFechar]);
+
+  useGSAP(
+    () => {
+      if (!scope.current) return;
+      const links = gsap.utils.toArray<HTMLElement>("[data-link]");
+
+      if (reduced) {
+        gsap.set(scope.current, { opacity: aberto ? 1 : 0 });
+        gsap.set(links, { opacity: 1, y: 0 });
+        return;
+      }
+
+      if (aberto) {
+        gsap
+          .timeline()
+          .fromTo(scope.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power3.out" })
+          .fromTo(
+            links,
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: "power3.out" },
+            "-=0.2",
+          );
+      } else {
+        gsap
+          .timeline()
+          .to(links, { opacity: 0, y: 24, duration: 0.25, stagger: { each: 0.04, from: "end" }, ease: "power3.out" })
+          .to(scope.current, { opacity: 0, duration: 0.3, ease: "power3.out" }, "-=0.15");
+      }
+    },
+    { scope, dependencies: [aberto, reduced] },
+  );
+
+  const navegar = (secao: SectionId) => {
+    onFechar();
+    // Deixa o overlay sair antes de mover, para as duas animações não brigarem.
+    window.setTimeout(() => irPara(secao), reduced ? 0 : 320);
+  };
+
+  return (
+    <div
+      id={id}
+      ref={scope}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu de navegação"
+      onClick={onFechar}
+      className={cn(
+        "fixed inset-0 z-[var(--z-menu)] flex items-center justify-center bg-cream/95 opacity-0",
+        aberto ? "pointer-events-auto" : "pointer-events-none",
+      )}
+      {...(!aberto && { inert: true })}
+    >
+      <nav onClick={(event) => event.stopPropagation()}>
+        <ul ref={listaRef} className="flex flex-col items-center gap-7 text-center">
+          {SECTIONS.map((secao) => (
+            <li key={secao.id} data-link className="opacity-0">
+              <a
+                href={`#${secao.id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navegar(secao.id);
+                }}
+                className={cn(
+                  "text-[clamp(1.5rem,3vw,2.25rem)] font-medium uppercase tracking-title",
+                  "transition-colors duration-[250ms]",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze",
+                  "hover:text-bronze",
+                  ativa === secao.id ? "text-bronze" : "text-brown",
+                )}
+              >
+                {secao.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}

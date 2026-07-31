@@ -1,32 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  /* identidade/design-guide.md */
+/* ---------------------------------------------------------------------------
+   Tokens da marca — identidade/design-guide.md
+   Dourado é cor gráfica (barras, indicadores); bronze é a cor de destaque de
+   texto, porque o dourado não atinge contraste legível sobre o creme.
+--------------------------------------------------------------------------- */
+@theme {
   --color-cream: #f7f3ee;
-  --color-white: #ffffff;
+  --color-soft: #fbf8f4;
+  --color-line: #e2d9ce;
   --color-gold: #c3a063;
   --color-bronze: #8a6236;
   --color-brown: #4a3226;
-  --color-pink: #e5487f;
+  --color-muted: #8a7a6d;
+  --color-dark: #3a251a;
+  --color-ink: #000000;
 
-  --background: var(--color-cream);
-  --foreground: var(--color-brown);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --tracking-title: 0.06em;
+  --tracking-kicker: 0.26em;
+
+  --container-prose: 30rem;
+  --container-half: 34rem;
+
+  --radius-capsule: 9999px;
+  --shadow-soft: 0 1px 2px rgb(74 50 38 / 0.06);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Único ponto em que as metades deixam de ficar lado a lado. */
+  --breakpoint-split: 56.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-cream: var(--color-cream);
-  --color-gold: var(--color-gold);
-  --color-bronze: var(--color-bronze);
-  --color-brown: var(--color-brown);
-  --color-pink: var(--color-pink);
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
+/* Camadas de empilhamento, em um lugar só. */
+:root {
+  --z-sidenav: 30;
+  --z-header: 40;
+  --z-menu: 50;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: #fff;
+}
+
+/* Scrollbar discreta, no tom da marca. */
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: var(--color-line) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* Integração do Lenis. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Vertical split slider (desktop). A página deixa de rolar: as seções ficam
+   sobrepostas em tela cheia e o NavigationProvider move as duas metades em
+   direções opostas. Abaixo do breakpoint tudo volta a ser fluxo normal.
+--------------------------------------------------------------------------- */
+@media (min-width: 56.25rem) {
+  html:has([data-slider="ativo"]),
+  html:has([data-slider="ativo"]) body {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  [data-slider="ativo"] {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  [data-slider="ativo"] [data-section] {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    background-color: transparent;
+  }
+
+  /* O fundo desce para as metades: assim uma seção fora de quadro não cobre
+     a vizinha durante a transição. */
+  [data-slider="ativo"] [data-section] > * {
+    background-color: var(--tone-bg);
+    will-change: transform;
+  }
+}
+
+/* Textura geométrica do bloco de contato — estática e de baixa opacidade. */
+.textura-geometrica::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(
+      58deg,
+      transparent 0 14px,
+      var(--color-line) 14px 15px,
+      transparent 15px 46px
+    ),
+    repeating-linear-gradient(
+      -58deg,
+      transparent 0 22px,
+      var(--color-line) 22px 23px,
+      transparent 23px 62px
+    );
+  background-size: 180px 180px;
+}
+
+/* Sem animação quando o sistema pede movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

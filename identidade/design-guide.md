@@ -82,6 +82,13 @@ pelúcias, jaleco estampado, tons pastel — mantendo a mesma tipografia.
 - **Fotografia:** retrato médio dela olhando pra câmera, sorrindo, em pé ou
   apoiada na bancada de mármore. Antes/depois em close de boca, foto crua, sem
   filtro pesado, sem seta ou divisória chamativa
+- **Corte em foto com pessoa (site):** o slider vertical do site corta a foto
+  de forma diferente em cada altura de tela — em telas largas (16:9) o corte é
+  vertical. Se a pessoa estiver enquadrada rente ao topo da foto (a maioria dos
+  retratos da clínica), usar `objectPosition: "center top"` em vez de
+  `"center"`, senão a cabeça é cortada em telas mais largas. Só usar `"center"`
+  quando a foto tiver folga real acima da cabeça, ou for de ambiente sem
+  pessoa
 - **Navegação:** setinha "→" indicando carrossel. Emoji dentro da arte é raro —
   fica na legenda
 
@@ -113,8 +120,9 @@ Dois ativos:
 
 - **Arquivo de origem:** `site/public/imagens/logo.png` — 1024x1024, fundo
   transparente, monograma off-white sólido com o arco inferior íntegro.
-- **No site usar sempre `logo-preto.png`.** Cor única, preta. **Não tingir de
-  dourado, marrom ou branco** — o logo não muda de cor conforme o fundo.
+- **No site usar sempre `logo-dourado.png`** (`#C3A063`, o mesmo dourado das
+  barras de "Nossos diferenciais"). Cor única — o logo **não muda de cor**
+  conforme o fundo. `logo-preto.png` continua no repositório como alternativa.
 - **Posição no site:** apenas no canto **superior esquerdo**, fixo no topo.
   Não repetir em outras seções, não usar como marca d'água, não colocar no
   rodapé nem no slide final.

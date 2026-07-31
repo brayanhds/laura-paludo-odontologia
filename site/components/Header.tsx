@@ -1,0 +1,97 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { cn } from "@/lib/cn";
+import { clinica } from "@/content/site";
+import { useNav } from "@/components/NavigationProvider";
+import { MenuOverlay } from "@/components/MenuOverlay";
+
+const MENU_ID = "menu-principal";
+
+export function Header() {
+  const [aberto, setAberto] = useState(false);
+  const botaoRef = useRef<HTMLButtonElement>(null);
+  const { irPara } = useNav();
+
+  const fechar = () => {
+    setAberto(false);
+    botaoRef.current?.focus();
+  };
+
+  return (
+    <>
+      {/* Sem faixa de fundo: logo e menu flutuam sobre as seções. */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[var(--z-header)] flex items-start justify-between p-7 sm:p-9">
+        <a
+          href="#inicio"
+          onClick={(event) => {
+            event.preventDefault();
+            irPara("inicio");
+          }}
+          aria-label={`${clinica.nome} — ir para o início`}
+          className="pointer-events-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+        >
+          <Image
+            src="/imagens/logo-dourado.png"
+            alt={`${clinica.nome} ${clinica.assinatura}`}
+            width={64}
+            height={64}
+            preload
+            className="h-14 w-auto"
+          />
+        </a>
+
+        <button
+          ref={botaoRef}
+          type="button"
+          onClick={() => setAberto((valor) => !valor)}
+          aria-expanded={aberto}
+          aria-controls={MENU_ID}
+          aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          className={cn(
+            "pointer-events-auto relative z-[var(--z-menu)] grid size-11 place-items-center",
+            "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze",
+          )}
+        >
+          <span className="relative block h-4 w-7">
+            <Traco posicao="topo" aberto={aberto} />
+            <Traco posicao="meio" aberto={aberto} />
+            <Traco posicao="base" aberto={aberto} />
+          </span>
+        </button>
+      </header>
+
+      <MenuOverlay id={MENU_ID} aberto={aberto} onFechar={fechar} />
+    </>
+  );
+}
+
+const POSICOES = {
+  topo: { base: "top-[calc(50%-6px)]", aberto: "translate-y-[6px] rotate-45" },
+  meio: { base: "top-1/2", aberto: "opacity-0" },
+  base: { base: "top-[calc(50%+6px)]", aberto: "-translate-y-[6px] -rotate-45" },
+} as const;
+
+function Traco({
+  posicao,
+  aberto,
+}: {
+  posicao: keyof typeof POSICOES;
+  aberto: boolean;
+}) {
+  const { base, aberto: quandoAberto } = POSICOES[posicao];
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        // Mesmo dourado das barras de "Nossos diferenciais".
+        "absolute left-0 block h-[1.5px] w-full origin-center bg-gold",
+        "transition-[transform,opacity] duration-[350ms] ease-editorial",
+        base,
+        aberto && quandoAberto,
+      )}
+    />
+  );
+}
