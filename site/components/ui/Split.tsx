@@ -77,20 +77,24 @@ export function SplitMedia({
 export function SplitContent({
   className,
   innerClassName,
+  textura = false,
   children,
 }: {
   className?: string;
   innerClassName?: string;
+  /** Textura geométrica sutil de linhas, igual ao bloco de contato. */
+  textura?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div
       className={cn(
         "flex items-center px-8 py-20 sm:px-14 split:px-16 lg:px-24",
+        textura && "textura-geometrica relative",
         className,
       )}
     >
-      <div className={cn("w-full max-w-half", innerClassName)}>{children}</div>
+      <div className={cn("relative w-full max-w-half", innerClassName)}>{children}</div>
     </div>
   );
 }
@@ -128,8 +132,8 @@ export function SectionTitle({
   return (
     <Tag
       className={cn(
-        "text-balance font-medium uppercase tracking-title",
-        "text-[clamp(1.75rem,2.6vw,2.6rem)] leading-[1.12]",
+        "text-balance font-montserrat font-bold uppercase tracking-[0.02em]",
+        "text-[2rem] leading-[1.12]",
         tone === "cream" ? "text-cream" : "text-brown",
         className,
       )}

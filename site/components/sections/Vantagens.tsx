@@ -46,7 +46,7 @@ export function Vantagens() {
 
   return (
     <SplitSection id="vantagens">
-      <SplitContent>
+      <SplitContent textura>
         <div ref={scope} className="flex flex-col gap-10">
           <div className="flex flex-col gap-4">
             <Kicker>{vantagens.kicker}</Kicker>

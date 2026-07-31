@@ -21,9 +21,13 @@ export function EspacoKids() {
     <SplitSection id="kids" tone="soft">
       <PhotoCarousel fotos={espacoKids.fotos} rotulo="Fotos do espaço infantil" />
 
-      <SplitContent>
-        <div ref={scope} data-reveal className="flex flex-col gap-7 opacity-0">
-          <div className="flex flex-col gap-4">
+      <SplitContent textura>
+        <div
+          ref={scope}
+          data-reveal
+          className="flex flex-col items-center gap-7 text-center opacity-0"
+        >
+          <div className="flex flex-col items-center gap-4">
             <Kicker>{espacoKids.kicker}</Kicker>
             <SectionTitle>{espacoKids.titulo}</SectionTitle>
           </div>

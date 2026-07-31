@@ -102,8 +102,8 @@ export const missao = {
   texto:
     "Cada caso começa por um diagnóstico cuidadoso e um planejamento feito sob medida. Nossa equipe acompanha você em cada etapa, respeitando o seu tempo e explicando cada decisão do tratamento.",
   imagem: {
-    src: "/imagens/espaco/teste.jpg",
-    alt: "Paciente sorrindo em frente ao espelho, comparando o tom dos dentes com a escala de cor",
+    src: "/imagens/espaco/espaco-06.jpg",
+    alt: "Consultório com cadeira odontológica ao lado de janela ampla",
     objectPosition: "center",
   },
 };
@@ -116,8 +116,8 @@ export const diferenciais = {
   linkHref: "https://wa.me/5554997063411",
   cta: { label: "Agende sua avaliação", href: "https://wa.me/5554997063411" },
   imagem: {
-    src: "/imagens/espaco/espaco-06.jpg",
-    alt: "Consultório com cadeira odontológica ao lado de janela ampla",
+    src: "/imagens/espaco/teste.jpg",
+    alt: "Paciente sorrindo em frente ao espelho, comparando o tom dos dentes com a escala de cor",
     objectPosition: "center",
   },
 };

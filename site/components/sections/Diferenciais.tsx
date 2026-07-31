@@ -24,8 +24,12 @@ export function Diferenciais() {
         objectPosition={diferenciais.imagem.objectPosition}
       />
 
-      <SplitContent>
-        <div ref={scope} data-reveal className="flex flex-col gap-7 opacity-0">
+      <SplitContent textura>
+        <div
+          ref={scope}
+          data-reveal
+          className="flex flex-col items-center gap-7 text-center opacity-0"
+        >
           <SectionTitle>{diferenciais.titulo}</SectionTitle>
 
           <Prose>

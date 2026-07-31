@@ -45,7 +45,7 @@ export function Hero() {
         eager
       />
 
-      <SplitContent>
+      <SplitContent textura>
         <div ref={scope} className="flex flex-col gap-7">
           <div data-hero-item className="opacity-0">
             <Kicker>{hero.apoio}</Kicker>

@@ -69,9 +69,9 @@ export function Depoimentos() {
         objectPosition={depoimentos.imagem.objectPosition}
       />
 
-      <SplitContent>
+      <SplitContent textura>
         <div
-          className="flex flex-col gap-8"
+          className="flex flex-col items-center gap-8 text-center"
           role="group"
           aria-roledescription="carrossel"
           aria-label="Depoimentos de pacientes"
@@ -90,7 +90,7 @@ export function Depoimentos() {
                   aria-roledescription="depoimento"
                   aria-label={`${indice + 1} de ${depoimentos.itens.length}`}
                 >
-                  <figure data-bloco className="flex flex-col gap-5">
+                  <figure data-bloco className="flex flex-col items-center gap-5">
                     <p className="font-display text-[2rem] italic leading-none text-bronze">
                       {item.destaque}
                     </p>
@@ -109,7 +109,7 @@ export function Depoimentos() {
             </div>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center justify-center gap-6">
             <div className="flex items-center gap-2">
               <CarouselArrow
                 direcao="anterior"

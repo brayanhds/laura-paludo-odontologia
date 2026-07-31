@@ -48,15 +48,17 @@ export function Contato() {
   return (
     <SplitSection id="contato">
       {/* Bloco compacto de propósito: no slider a tela não rola, então tudo
-          precisa caber em 100svh. */}
-      <div className="textura-geometrica relative flex items-center px-8 py-20 sm:px-14 split:px-14 lg:px-20">
+          precisa caber em 100svh — inclusive em notebook de 768px. */}
+      {/* pt maior que o resto: o logo flutua fixo no topo (36px de margem +
+          56px de altura) e encavalava no kicker desta seção. */}
+      <div className="textura-geometrica relative flex items-center px-8 pb-8 pt-24 sm:px-14 split:px-14 lg:px-20">
         <div ref={scope} data-reveal className="relative w-full max-w-half opacity-0">
           <div className="flex flex-col gap-3">
             <Kicker>{contato.kicker}</Kicker>
             <SectionTitle>{contato.titulo}</SectionTitle>
           </div>
 
-          <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 text-[0.8125rem]">
+          <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3.5 text-[0.8125rem]">
             <Info rotulo="Endereço" className="col-span-2">
               {clinica.endereco.linha1} · {clinica.endereco.linha2}
             </Info>
@@ -75,9 +77,6 @@ export function Contato() {
             <Info rotulo="Telefone">{clinica.telefone}</Info>
             <Info rotulo="Horário">{clinica.horario}</Info>
             <Info rotulo="E-mail">{clinica.email}</Info>
-            <Info rotulo="Responsável técnica" className="col-span-2">
-              {clinica.responsavel} · {clinica.registro}
-            </Info>
           </dl>
 
           <form onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-3">

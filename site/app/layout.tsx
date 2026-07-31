@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { Manrope, Cormorant_Garamond, Montserrat } from "next/font/google";
 import "./globals.css";
 import { metadados } from "@/content/site";
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Títulos de seção. Peso único: só o 700 é usado.
+const montserrat = Montserrat({
+  variable: "--montserrat",
+  subsets: ["latin"],
+  weight: ["700"],
   display: "swap",
 });
 
@@ -40,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${manrope.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${manrope.variable} ${cormorant.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

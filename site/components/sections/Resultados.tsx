@@ -20,7 +20,7 @@ export function Resultados() {
 
   return (
     <SplitSection id="resultados" tone="soft">
-      <SplitContent>
+      <SplitContent textura>
         <div ref={scope} data-reveal className="flex flex-col gap-8 opacity-0">
           <div className="flex flex-col gap-4">
             <Kicker>{resultados.kicker}</Kicker>

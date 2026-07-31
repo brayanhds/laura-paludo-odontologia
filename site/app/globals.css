@@ -18,6 +18,8 @@
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  /* Títulos de seção (SectionTitle), sempre no peso 700. */
+  --font-montserrat: var(--montserrat), ui-sans-serif, system-ui, sans-serif;
 
   --tracking-title: 0.06em;
   --tracking-kicker: 0.26em;

@@ -19,7 +19,11 @@ export function Missao() {
   return (
     <SplitSection id="missao" tone="dark">
       <SplitContent>
-        <div ref={scope} data-reveal className="flex flex-col gap-6 opacity-0">
+        <div
+          ref={scope}
+          data-reveal
+          className="flex flex-col items-center gap-6 text-center opacity-0"
+        >
           <Kicker tone="gold">{missao.kicker}</Kicker>
           <SectionTitle tone="cream">{missao.titulo}</SectionTitle>
 
