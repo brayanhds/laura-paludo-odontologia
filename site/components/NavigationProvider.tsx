@@ -18,7 +18,10 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 gsap.registerPlugin(ScrollTrigger);
 
 const DURACAO = 1.2;
-const CONSULTA_DESKTOP = "(min-width: 56.25rem)";
+// O slider trava a página em 100svh. Além da largura, exige altura suficiente
+// para a seção mais alta (Contato) caber: abaixo disso a página rola normal,
+// como no mobile, em vez de cortar o conteúdo.
+const CONSULTA_DESKTOP = "(min-width: 56.25rem) and (min-height: 37.5rem)";
 
 type Nav = {
   /** "slider" no desktop (tela travada); "scroll" quando as metades empilham. */

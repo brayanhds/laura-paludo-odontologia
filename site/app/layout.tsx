@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Manrope, Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Poppins } from "next/font/google";
 import "./globals.css";
 import { metadados } from "@/content/site";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Fonte de todo o texto do site: Light (300) no corpo, Medium (500) no menu,
+// SemiBold (600) nos títulos e rótulos.
+const poppins = Poppins({
+  variable: "--poppins",
   subsets: ["latin"],
-  display: "swap",
-});
-
-// Títulos de seção. Peso único: só o 700 é usado.
-const montserrat = Montserrat({
-  variable: "--montserrat",
-  subsets: ["latin"],
-  weight: ["700"],
+  weight: ["300", "500", "600"],
   display: "swap",
 });
 
@@ -48,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${manrope.variable} ${cormorant.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

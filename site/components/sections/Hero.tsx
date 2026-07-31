@@ -53,7 +53,7 @@ export function Hero() {
 
           <div data-hero-item className="opacity-0">
             <p className="font-display text-[1.75rem] italic leading-none text-bronze">
-              {clinica.nome}
+              {clinica.responsavel}
             </p>
             <p className="mt-1 text-[0.6875rem] uppercase tracking-kicker text-muted">
               {clinica.assinatura}

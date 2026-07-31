@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
+import { Button } from "@/components/ui/Button";
 import {
   Kicker,
   SectionTitle,
@@ -57,7 +58,7 @@ export function Vantagens() {
             {vantagens.itens.map((item) => (
               <li key={item.rotulo} className="flex flex-col gap-2.5">
                 <div className="flex items-baseline justify-between gap-6">
-                  <span className="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-brown">
+                  <span className="font-poppins text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-brown">
                     {item.rotulo}
                   </span>
                   <span className="shrink-0 text-[0.8125rem] font-semibold text-muted">
@@ -75,6 +76,10 @@ export function Vantagens() {
               </li>
             ))}
           </ul>
+
+          <div>
+            <Button href={vantagens.cta.href}>{vantagens.cta.label}</Button>
+          </div>
         </div>
       </SplitContent>
 

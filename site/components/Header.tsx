@@ -9,7 +9,14 @@ import { MenuOverlay } from "@/components/MenuOverlay";
 
 const MENU_ID = "menu-principal";
 
-export function Header() {
+/**
+ * `paraHome` liga o modo "estou em outra página": o logo volta para a home e o
+ * menu navega por URL, em vez de mover o slider.
+ */
+export function Header({
+  paraHome = false,
+  fixo = true,
+}: { paraHome?: boolean; fixo?: boolean } = {}) {
   const [aberto, setAberto] = useState(false);
   const botaoRef = useRef<HTMLButtonElement>(null);
   const { irPara } = useNav();
@@ -21,14 +28,24 @@ export function Header() {
 
   return (
     <>
-      {/* Sem faixa de fundo: logo e menu flutuam sobre as seções. */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[var(--z-header)] flex items-start justify-between p-7 sm:p-9">
+      {/* Sem faixa de fundo: logo e menu flutuam sobre as seções. Em página de
+          rolagem normal ele fica no fluxo e sai de quadro junto com o topo. */}
+      <header
+        className={cn(
+          "pointer-events-none z-[var(--z-header)] flex items-start justify-between p-7 sm:p-9",
+          fixo ? "fixed inset-x-0 top-0" : "relative",
+        )}
+      >
         <a
-          href="#inicio"
-          onClick={(event) => {
-            event.preventDefault();
-            irPara("inicio");
-          }}
+          href={paraHome ? "/" : "#inicio"}
+          onClick={
+            paraHome
+              ? undefined
+              : (event) => {
+                  event.preventDefault();
+                  irPara("inicio");
+                }
+          }
           aria-label={`${clinica.nome} — ir para o início`}
           className="pointer-events-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
         >
@@ -62,7 +79,7 @@ export function Header() {
         </button>
       </header>
 
-      <MenuOverlay id={MENU_ID} aberto={aberto} onFechar={fechar} />
+      <MenuOverlay id={MENU_ID} aberto={aberto} onFechar={fechar} paraHome={paraHome} />
     </>
   );
 }

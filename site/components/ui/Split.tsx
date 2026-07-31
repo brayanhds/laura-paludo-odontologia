@@ -132,8 +132,8 @@ export function SectionTitle({
   return (
     <Tag
       className={cn(
-        "text-balance font-montserrat font-bold uppercase tracking-[0.02em]",
-        "text-[2rem] leading-[1.12]",
+        "text-balance font-poppins font-semibold uppercase tracking-[0.02em]",
+        "text-[1.5rem] leading-[2.25rem]",
         tone === "cream" ? "text-cream" : "text-brown",
         className,
       )}
@@ -155,7 +155,7 @@ export function Prose({
   return (
     <p
       className={cn(
-        "max-w-prose text-[0.9375rem] leading-[1.75]",
+        "max-w-prose text-[0.875rem] leading-[26px]",
         tone === "cream" ? "text-cream/75" : "text-muted",
         className,
       )}

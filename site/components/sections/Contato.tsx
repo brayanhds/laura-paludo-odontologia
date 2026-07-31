@@ -47,10 +47,10 @@ export function Contato() {
 
   return (
     <SplitSection id="contato">
-      {/* Bloco compacto de propósito: no slider a tela não rola, então tudo
-          precisa caber em 100svh — inclusive em notebook de 768px. */}
-      {/* pt maior que o resto: o logo flutua fixo no topo (36px de margem +
-          56px de altura) e encavalava no kicker desta seção. */}
+      {/* No slider a tela não rola, então esta seção precisa caber em 100svh
+          começando abaixo do logo fixo (36px de margem + 56px de altura).
+          O espaçamento encolhe por faixa de altura — ver "Contato compacto"
+          em globals.css. */}
       <div className="textura-geometrica relative flex items-center px-8 pb-8 pt-24 sm:px-14 split:px-14 lg:px-20">
         <div ref={scope} data-reveal className="relative w-full max-w-half opacity-0">
           <div className="flex flex-col gap-3">

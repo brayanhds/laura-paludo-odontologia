@@ -63,6 +63,8 @@ export const vantagens = {
     { rotulo: "Sala preparada para TEA", valor: "100%", barra: 100 },
     { rotulo: "Atendimento infantil humanizado", valor: "100%", barra: 100 },
   ],
+  // A página /servicos ainda não existe — criar antes de publicar.
+  cta: { label: "Ver nossos serviços", href: "/servicos" },
   imagem: {
     src: "/imagens/espaco/espaco-03.jpg",
     alt: "Consultório da clínica com bancada de mármore e espelho oval",

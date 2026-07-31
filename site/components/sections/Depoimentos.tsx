@@ -95,7 +95,7 @@ export function Depoimentos() {
                       {item.destaque}
                     </p>
 
-                    <blockquote className="text-[0.9375rem] leading-[1.75] text-muted">
+                    <blockquote className="text-[0.875rem] leading-[26px] text-muted">
                       {item.texto}
                     </blockquote>
 

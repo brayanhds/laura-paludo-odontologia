@@ -9,9 +9,18 @@ import { pauseScroll, resumeScroll } from "@/lib/lenis";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useNav } from "@/components/NavigationProvider";
 
-type Props = { aberto: boolean; onFechar: () => void; id: string };
+type Props = {
+  aberto: boolean;
+  onFechar: () => void;
+  id: string;
+  /**
+   * Fora da home as seções não existem no documento: o link vira navegação
+   * comum para `/#secao` em vez de mover o slider.
+   */
+  paraHome?: boolean;
+};
 
-export function MenuOverlay({ aberto, onFechar, id }: Props) {
+export function MenuOverlay({ aberto, onFechar, id, paraHome = false }: Props) {
   const scope = useRef<HTMLDivElement>(null);
   const listaRef = useRef<HTMLUListElement>(null);
   const { ativa, irPara } = useNav();
@@ -117,11 +126,15 @@ export function MenuOverlay({ aberto, onFechar, id }: Props) {
           {SECTIONS.map((secao) => (
             <li key={secao.id} data-link className="opacity-0">
               <a
-                href={`#${secao.id}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  navegar(secao.id);
-                }}
+                href={paraHome ? `/#${secao.id}` : `#${secao.id}`}
+                onClick={
+                  paraHome
+                    ? undefined
+                    : (event) => {
+                        event.preventDefault();
+                        navegar(secao.id);
+                      }
+                }
                 className={cn(
                   "text-[clamp(1.5rem,3vw,2.25rem)] font-medium uppercase tracking-title",
                   "transition-colors duration-[250ms]",
