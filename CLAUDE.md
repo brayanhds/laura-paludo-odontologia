@@ -113,3 +113,76 @@ Quando o usuário pedir skill nova:
 4. Se a skill precisar de arquivos de apoio (templates, exemplos),
    criar dentro da pasta da skill
 5. Seguir o fluxo da skill-creator nativa do Claude Code
+
+---
+---
+
+# Laura Paludo Odontologia — perfil: empresa
+
+> Bloco adicionado pelo `/instalar` em 29/07/2026. Molde de **empresa
+> estruturada** adaptado a uma clínica: equipe multidisciplinar, sem setores
+> administrativos separados.
+
+## O que é esse workspace
+
+Operação da Laura Paludo Odontologia. Aqui ficam a memória da clínica, a
+identidade da marca, o conteúdo publicado e o site.
+
+**Estrutura de pastas:**
+- `_memoria/` — quem é a clínica, como falamos, foco atual
+- `identidade/` — marca aplicada em tudo que o sistema gera
+- `marketing/` — conteúdo, carrosséis, campanhas, mídia paga
+- `site/` — o site da clínica *(criar quando começar)*
+- `saidas/` — documentos pontuais, emails
+- `dados/` — arquivos a analisar (exports de ads, planilhas)
+- `scripts/` — automações
+
+## Sobre a clínica
+
+Laura Paludo Odontologia é uma clínica odontológica multidisciplinar em Carlos
+Barbosa/RS. Atende Carlos Barbosa e a Serra Gaúcha, com equipe de 11 pessoas —
+especialista dedicado por área, três modalidades de sedação no consultório e
+atendimento infantil humanizado, incluindo crianças com TEA.
+
+Detalhe completo de equipe, serviços, público e contato: `_memoria/empresa.md`.
+
+## O que mais fazemos aqui
+
+- Conteúdo para Instagram (~2 publicações/semana: arte gráfica, reel falado,
+  caso clínico)
+- Páginas e textos do site
+- Respostas a avaliações e mensagens de pacientes
+
+## Tom de voz
+
+Informal-culto: frase curta, parágrafo de uma linha, "você" com o paciente e
+"nossa equipe" para se posicionar. Emoji comedido no fim da frase. Regras
+completas e vocabulário da casa em `_memoria/preferencias.md` — **ler antes de
+escrever qualquer texto público.**
+
+**Nunca:** preço ou tabela de valores, promessa de resultado, superlativo,
+urgência/escassez, comparação com concorrente, rosto de paciente em
+antes/depois sem consentimento.
+
+## Regras do sistema
+
+- Toda peça visual passa por `identidade/design-guide.md` antes de existir.
+  A paleta é creme + dourado + marrom. Azul e verde "de dentista" são proibidos.
+- Nenhum material gerado aqui cita valor, faixa de preço ou promete resultado.
+  Quando o assunto for investimento, remeter à avaliação individualizada.
+- Antes/depois: só a boca, salvo consentimento explícito do paciente.
+- Termo técnico (DTM, ATM, avanço mandibular, interceptativa) sempre vem
+  traduzido na frase seguinte.
+- Conteúdo do site salvar em `site/`; carrossel e post em `marketing/`.
+- Dados marcados como "não informado" em `_memoria/empresa.md` (CRO, horário,
+  convênios) **não podem ser inventados** — pedir para a clínica.
+
+## Ferramentas conectadas
+
+- [ ] Google Meu Negócio
+- [ ] Google Ads
+- [ ] Meta Ads
+- [ ] Gmail
+- [ ] Google Calendar / agenda online
+
+*(Marcar conforme for instalando os MCPs)*
