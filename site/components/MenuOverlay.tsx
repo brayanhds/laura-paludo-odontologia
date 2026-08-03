@@ -151,6 +151,9 @@ export function MenuOverlay({ aberto, onFechar, id, paraHome = false }: Props) {
                         }
                   }
                   className={cn(
+                    // O texto dava 33px de altura; o `inline-flex` com altura
+                    // mínima leva a área tocável a 44 sem afastar os itens.
+                    "inline-flex min-h-11 items-center",
                     "text-[clamp(1.5rem,3vw,2.25rem)] font-medium uppercase tracking-title",
                     "transition-colors duration-[250ms]",
                     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze",

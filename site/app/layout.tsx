@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Poppins } from "next/font/google";
 import "./globals.css";
 import { metadados } from "@/content/site";
+import { WhatsAppFlutuante } from "@/components/ui/WhatsAppFlutuante";
 
 // Fonte de todo o texto do site: Light (300) no corpo, Medium (500) no menu,
 // SemiBold (600) nos títulos e rótulos.
@@ -52,7 +53,10 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${cormorant.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <WhatsAppFlutuante />
+      </body>
     </html>
   );
 }

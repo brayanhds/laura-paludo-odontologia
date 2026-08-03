@@ -57,18 +57,19 @@ export function FormularioContato({
         {contato.formulario.titulo}
       </h3>
 
-      <div className="grid grid-cols-2 gap-3">
-        <Field id="nome" label="Nome" value={campos.nome} onChange={set("nome")} erro={erros.nome} />
-        <Field id="email" label="E-mail" type="email" value={campos.email} onChange={set("email")} erro={erros.email} />
+      {/* Coluna única no celular: lado a lado, cada campo ficava com 142px. */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Field id="nome" label="Nome" autoComplete="name" value={campos.nome} onChange={set("nome")} erro={erros.nome} />
+        <Field id="email" label="E-mail" type="email" autoComplete="email" value={campos.email} onChange={set("email")} erro={erros.email} />
       </div>
 
-      <Field id="telefone" label="Telefone" type="tel" value={campos.telefone} onChange={set("telefone")} erro={erros.telefone} />
+      <Field id="telefone" label="Telefone" type="tel" autoComplete="tel" value={campos.telefone} onChange={set("telefone")} erro={erros.telefone} />
       <Field id="mensagem" label="Mensagem" multiline rows={linhasMensagem} value={campos.mensagem} onChange={set("mensagem")} erro={erros.mensagem} />
 
       <div className="mt-1 flex flex-wrap items-center gap-4">
         <Button type="submit">{contato.formulario.envio}</Button>
         {enviado && (
-          <p role="status" className="text-[0.8125rem] text-bronze">
+          <p role="status" className="text-[1rem] sm:text-[0.8125rem] text-bronze">
             Mensagem validada. O envio será ligado ao servidor em breve.
           </p>
         )}

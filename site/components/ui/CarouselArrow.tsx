@@ -31,7 +31,9 @@ export function CarouselArrow({
       disabled={disabled}
       aria-label={rotulo}
       className={cn(
-        "grid size-10 place-items-center rounded-full border",
+        // 44px no celular: mínimo confortável para o dedo. Volta a 40 no
+        // desktop, onde o cursor é preciso.
+        "grid size-11 place-items-center rounded-full border sm:size-10",
         "transition-colors duration-[250ms] ease-editorial",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
         "disabled:pointer-events-none disabled:opacity-35",

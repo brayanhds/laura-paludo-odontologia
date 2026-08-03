@@ -26,7 +26,7 @@ export default function Contato() {
               {paginaContato.titulo}
             </h2>
 
-            <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-5 text-[0.8125rem]">
+            <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-5 text-[1rem] sm:text-[0.8125rem]">
               <Info rotulo="Endereço" className="col-span-2">
                 {clinica.endereco.linha1}
                 <br />
@@ -38,7 +38,7 @@ export default function Contato() {
                   href={clinica.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors duration-[250ms] hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+                  className="inline-flex min-h-11 items-center transition-colors duration-[250ms] hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze sm:min-h-0"
                 >
                   {clinica.whatsapp}
                 </a>

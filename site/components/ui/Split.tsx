@@ -60,7 +60,10 @@ export function SplitMedia({
   eager?: boolean;
 }) {
   return (
-    <div className="relative h-[52svh] w-full split:h-auto split:min-h-[100svh]">
+    // `order-2` no empilhado: no celular a promessa vem sempre antes da foto,
+    // seja qual for a ordem no JSX. `split:order-none` devolve a ordem do
+    // documento no desktop, onde a foto alterna de lado entre as seções.
+    <div className="relative order-2 h-[46svh] w-full split:order-none split:h-auto split:min-h-[100svh]">
       <Image
         src={src}
         alt={alt}
@@ -91,7 +94,9 @@ export function SplitContent({
       className={cn(
         // `justify-center`: o bloco tem largura máxima, então em tela larga ele
         // para de crescer — sem isso ficaria colado na borda esquerda da metade.
-        "flex items-center justify-center px-8 py-20 sm:px-14 split:px-16 lg:px-24",
+        // `pt-28` no celular: o header é fixo na home e cobriria o topo do
+        // texto, que agora vem primeiro. No desktop volta ao py-20 de sempre.
+        "flex items-center justify-center px-8 pb-14 pt-28 sm:px-14 split:px-16 split:py-20 lg:px-24",
         textura && "textura-geometrica relative",
         className,
       )}
@@ -157,7 +162,7 @@ export function Prose({
   return (
     <p
       className={cn(
-        "max-w-prose text-[0.875rem] leading-[26px]",
+        "max-w-prose text-[1rem] leading-[1.7] sm:text-[0.875rem] sm:leading-[26px]",
         tone === "cream" ? "text-cream/75" : "text-muted",
         className,
       )}

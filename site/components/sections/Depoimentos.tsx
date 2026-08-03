@@ -80,7 +80,10 @@ export function Depoimentos() {
         >
           <Kicker>{depoimentos.kicker}</Kicker>
 
-          <div ref={emblaRef} className="overflow-hidden">
+          {/* `w-full` é obrigatório: o pai é `items-center`, então sem isso a
+              largura vira a do conteúdo (a soma dos slides) e o carrossel
+              estoura a tela, cortando o depoimento dos dois lados. */}
+          <div ref={emblaRef} className="w-full overflow-hidden">
             <div className="flex">
               {depoimentos.itens.map((item, indice) => (
                 <div
@@ -95,11 +98,11 @@ export function Depoimentos() {
                       {item.destaque}
                     </p>
 
-                    <blockquote className="text-[0.875rem] leading-[26px] text-muted">
+                    <blockquote className="text-[1rem] leading-[1.7] sm:text-[0.875rem] sm:leading-[26px] text-muted">
                       {item.texto}
                     </blockquote>
 
-                    <figcaption className="text-[0.8125rem] text-brown">
+                    <figcaption className="text-[1rem] sm:text-[0.8125rem] text-brown">
                       <span className="font-semibold">{item.nome}</span>
                       <span className="text-muted"> · {item.complemento}</span>
                     </figcaption>
@@ -133,12 +136,20 @@ export function Depoimentos() {
                   onClick={() => emblaApi?.scrollTo(indice)}
                   aria-label={`Ver depoimento de ${item.nome}`}
                   aria-current={indice === ativo}
+                  // Área de toque de 44px no celular; o ponto segue com 8px.
                   className={cn(
-                    "size-2 rounded-full border border-bronze transition-colors duration-[250ms]",
+                    "grid size-11 place-items-center rounded-full sm:size-auto",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
-                    indice === ativo ? "bg-bronze" : "bg-transparent hover:bg-bronze/25",
                   )}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block size-2 rounded-full border border-bronze transition-colors duration-[250ms]",
+                      indice === ativo ? "bg-bronze" : "bg-transparent hover:bg-bronze/25",
+                    )}
+                  />
+                </button>
               ))}
             </div>
           </div>

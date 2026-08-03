@@ -34,7 +34,7 @@ export default function Equipe() {
                 </h2>
 
                 {bloco.paragrafos.map((paragrafo) => (
-                  <p key={paragrafo} className="text-[0.875rem] leading-[26px] text-muted">
+                  <p key={paragrafo} className="text-[1rem] leading-[1.7] sm:text-[0.875rem] sm:leading-[26px] text-muted">
                     {paragrafo}
                   </p>
                 ))}
@@ -73,7 +73,7 @@ export default function Equipe() {
                 <p className="mt-5 font-poppins text-[0.8125rem] font-semibold uppercase tracking-[0.1em] text-brown">
                   {pessoa.nome}
                 </p>
-                <p className="mt-1 text-[0.8125rem] leading-[1.6] text-muted">
+                <p className="mt-1 text-[1rem] sm:text-[0.8125rem] leading-[1.6] text-muted">
                   {pessoa.funcao}
                 </p>
               </li>

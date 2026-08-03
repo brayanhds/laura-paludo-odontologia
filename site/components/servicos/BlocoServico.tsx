@@ -62,7 +62,9 @@ export function BlocoServico({
               tabIndex={i === ativa ? 0 : -1}
               onClick={() => setAtiva(i)}
               className={cn(
-                "border px-5 py-3 text-[0.6875rem] font-semibold uppercase tracking-kicker",
+                // `min-h-11`: com py-3 a aba dava 43px, um pixel abaixo do
+                // alvo de toque confortável.
+                "flex min-h-11 items-center border px-5 py-3 text-[0.6875rem] font-semibold uppercase tracking-kicker",
                 "transition-colors duration-[250ms] ease-editorial",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
                 i === ativa
@@ -85,7 +87,7 @@ export function BlocoServico({
             className="mt-6 flex flex-col gap-4"
           >
             {aba.paragrafos.map((paragrafo) => (
-              <p key={paragrafo} className="text-[0.875rem] leading-[26px] text-muted">
+              <p key={paragrafo} className="text-[1rem] leading-[1.7] sm:text-[0.875rem] sm:leading-[26px] text-muted">
                 {paragrafo}
               </p>
             ))}
@@ -105,7 +107,7 @@ function Foto({ imagem }: { imagem: Bloco["imagem"] }) {
           "border border-dashed border-line bg-soft p-8 text-center",
         )}
       >
-        <p className="max-w-[22rem] text-[0.8125rem] leading-[1.6] text-muted">
+        <p className="max-w-[22rem] text-[1rem] sm:text-[0.8125rem] leading-[1.6] text-muted">
           <span className="block text-[0.625rem] font-semibold uppercase tracking-kicker text-bronze">
             Espaço reservado
           </span>

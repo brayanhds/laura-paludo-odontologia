@@ -38,6 +38,15 @@ export function Header({
           fixo ? "fixed inset-x-0 top-0 p-7 sm:p-9" : "relative px-7 py-5 sm:px-9 sm:py-6",
         )}
       >
+        {/* No desktop cada seção ocupa a tela inteira e o texto nunca passa por
+            baixo do header. No celular a página rola normal, então sem esse
+            desvanecido o conteúdo cruzaria o logo. */}
+        {fixo && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-cream via-cream/85 to-transparent split:hidden"
+          />
+        )}
         <a
           href={paraHome ? "/" : "#inicio"}
           onClick={

@@ -49,6 +49,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Com o teclado do celular aberto, o botão flutuante cobriria justamente o
+   campo em foco. Some enquanto se digita e volta ao sair. */
+body:has(input:focus, textarea:focus) [data-whatsapp-flutuante] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
 body {
   background-color: var(--color-cream);
   color: var(--color-brown);

@@ -43,7 +43,7 @@ export default function Consultorio() {
           <h2 className="font-poppins text-[1.5rem] font-semibold uppercase leading-[2.25rem] tracking-[0.02em] text-brown">
             {consultorio.rodape.titulo}
           </h2>
-          <p className="max-w-prose text-[0.875rem] leading-[26px] text-muted">
+          <p className="max-w-prose text-[1rem] leading-[1.7] sm:text-[0.875rem] sm:leading-[26px] text-muted">
             {consultorio.rodape.texto}
           </p>
           <div className="mt-2">

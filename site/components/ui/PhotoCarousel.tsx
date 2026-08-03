@@ -56,7 +56,8 @@ export function PhotoCarousel({
   return (
     <div
       className={cn(
-        "relative h-[52svh] w-full split:h-auto split:min-h-[100svh]",
+        // Mesma regra do SplitMedia: no celular a foto vai depois do texto.
+        "relative order-2 h-[46svh] w-full split:order-none split:h-auto split:min-h-[100svh]",
         emoldurado && "bg-soft",
       )}
       role="group"
@@ -88,7 +89,9 @@ export function PhotoCarousel({
                     objectFit: emoldurado ? "contain" : "cover",
                     objectPosition: foto.objectPosition ?? "center",
                   }}
-                  loading={indice === 0 ? "eager" : "lazy"}
+                  // Todos lazy: nenhum carrossel fica na primeira dobra, então
+                  // um `eager` só disputa banda com o que está à vista.
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -127,20 +130,30 @@ export function PhotoCarousel({
               onClick={() => emblaApi?.scrollTo(indice)}
               aria-label={`Ver foto ${indice + 1} de ${fotos.length}`}
               aria-current={indice === ativo}
+              // A área de toque é o botão (44px); o ponto visual continua
+              // com 8px dentro dele.
               className={cn(
-                "size-2 rounded-full border transition-colors duration-[250ms]",
+                "grid size-11 place-items-center rounded-full sm:size-auto sm:p-0",
                 "focus-visible:outline-2 focus-visible:outline-offset-2",
-                emoldurado
-                  ? cn(
-                      "border-bronze focus-visible:outline-bronze",
-                      indice === ativo ? "bg-bronze" : "bg-transparent hover:bg-bronze/30",
-                    )
-                  : cn(
-                      "border-cream focus-visible:outline-cream",
-                      indice === ativo ? "bg-cream" : "bg-cream/25 hover:bg-cream/60",
-                    ),
+                emoldurado ? "focus-visible:outline-bronze" : "focus-visible:outline-cream",
               )}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "block size-2 rounded-full border transition-colors duration-[250ms]",
+                  emoldurado
+                    ? cn(
+                        "border-bronze",
+                        indice === ativo ? "bg-bronze" : "bg-transparent hover:bg-bronze/30",
+                      )
+                    : cn(
+                        "border-cream",
+                        indice === ativo ? "bg-cream" : "bg-cream/25 hover:bg-cream/60",
+                      ),
+                )}
+              />
+            </button>
           ))}
         </div>
       </div>
