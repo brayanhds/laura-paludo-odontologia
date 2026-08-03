@@ -60,3 +60,9 @@ texto fica ainda mais curto e afetivo, quebrado em linhas separadas.
 Textos para o site herdam esse tom, mas ganham o que o Instagram não tem:
 CRO e credenciais visíveis, endereço e horário explícitos, e uma explicação
 honesta sobre investimento — sem tabelar preço.
+
+Em proposta comercial ou diagnóstico apresentado à clínica: nunca desmerecer o
+que ela já construiu. O gancho é o gargalo ("tudo passa por um canal só"),
+nunca a falha ("o Instagram não converte"). Também vale para metáfora de
+mercado — "canal alugado", "funil", "ativo digital" não são vocabulário dela;
+usar frase concreta.
