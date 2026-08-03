@@ -147,13 +147,7 @@ export const resultados = {
   kicker: "Casos reais",
   titulo: "Resultados",
   texto:
-    "Cada resultado nasce de uma avaliação individualizada. As imagens mostram casos tratados na clínica, publicados com autorização dos pacientes.",
-  // `valor` numérico dispara a contagem; texto entre colchetes é exibido direto.
-  itens: [
-    { valor: "[RESULTADO 1]", descricao: "[DESCRIÇÃO DO RESULTADO 1]" },
-    { valor: "[RESULTADO 2]", descricao: "[DESCRIÇÃO DO RESULTADO 2]" },
-    { valor: "[RESULTADO 3]", descricao: "[DESCRIÇÃO DO RESULTADO 3]" },
-  ],
+    "Cada resultado nasce de uma avaliação individualizada. As imagens mostram casos tratados na clínica, planejados sala por sala, com o especialista da área e o tempo que o seu sorriso precisar.",
   cta: { label: "Avalie o seu caso", href: "https://wa.me/5554997063411" },
   // Casos reais, em close da boca — nunca o rosto, conforme o design-guide.
   // Em cada foto o antes fica em cima e o depois embaixo.

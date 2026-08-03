@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
-import { Counter } from "@/components/ui/Counter";
 import { PhotoCarousel } from "@/components/ui/PhotoCarousel";
 import {
   Kicker,
@@ -28,22 +27,6 @@ export function Resultados() {
           </div>
 
           <Prose>{resultados.texto}</Prose>
-
-          <dl className="flex flex-col divide-y divide-line border-y border-line">
-            {resultados.itens.map((item) => (
-              <div
-                key={item.descricao}
-                className="flex items-baseline justify-between gap-6 py-4"
-              >
-                <dt className="text-[0.8125rem] uppercase tracking-[0.14em] text-muted">
-                  {item.descricao}
-                </dt>
-                <dd className="shrink-0 font-display text-[1.5rem] leading-none text-bronze">
-                  <Counter valor={item.valor} secao="resultados" />
-                </dd>
-              </div>
-            ))}
-          </dl>
 
           <div>
             <Button href={resultados.cta.href}>{resultados.cta.label}</Button>
