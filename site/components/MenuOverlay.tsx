@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { cn } from "@/lib/cn";
-import { SECTIONS, type SectionId } from "@/content/site";
+import { MENU, type SectionId } from "@/content/site";
 import { pauseScroll, resumeScroll } from "@/lib/lenis";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useNav } from "@/components/NavigationProvider";
@@ -123,30 +123,43 @@ export function MenuOverlay({ aberto, onFechar, id, paraHome = false }: Props) {
     >
       <nav onClick={(event) => event.stopPropagation()}>
         <ul ref={listaRef} className="flex flex-col items-center gap-7 text-center">
-          {SECTIONS.map((secao) => (
-            <li key={secao.id} data-link className="opacity-0">
-              <a
-                href={paraHome ? `/#${secao.id}` : `#${secao.id}`}
-                onClick={
-                  paraHome
-                    ? undefined
-                    : (event) => {
-                        event.preventDefault();
-                        navegar(secao.id);
-                      }
-                }
-                className={cn(
-                  "text-[clamp(1.5rem,3vw,2.25rem)] font-medium uppercase tracking-title",
-                  "transition-colors duration-[250ms]",
-                  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze",
-                  "hover:text-bronze",
-                  ativa === secao.id ? "text-bronze" : "text-brown",
-                )}
-              >
-                {secao.label}
-              </a>
-            </li>
-          ))}
+          {MENU.map((item) => {
+            // Item de página navega por URL; item de seção move o slider —
+            // salvo quando estamos fora da home, onde ele também vira URL.
+            const paraPagina = "href" in item;
+            const destaque = !paraPagina && ativa === item.secao;
+
+            return (
+              <li key={item.label} data-link className="opacity-0">
+                <a
+                  href={
+                    paraPagina
+                      ? item.href
+                      : paraHome
+                        ? `/#${item.secao}`
+                        : `#${item.secao}`
+                  }
+                  onClick={
+                    paraPagina || paraHome
+                      ? undefined
+                      : (event) => {
+                          event.preventDefault();
+                          navegar(item.secao);
+                        }
+                  }
+                  className={cn(
+                    "text-[clamp(1.5rem,3vw,2.25rem)] font-medium uppercase tracking-title",
+                    "transition-colors duration-[250ms]",
+                    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze",
+                    "hover:text-bronze",
+                    destaque ? "text-bronze" : "text-brown",
+                  )}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

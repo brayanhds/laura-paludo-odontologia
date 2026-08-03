@@ -89,7 +89,9 @@ export function SplitContent({
   return (
     <div
       className={cn(
-        "flex items-center px-8 py-20 sm:px-14 split:px-16 lg:px-24",
+        // `justify-center`: o bloco tem largura máxima, então em tela larga ele
+        // para de crescer — sem isso ficaria colado na borda esquerda da metade.
+        "flex items-center justify-center px-8 py-20 sm:px-14 split:px-16 lg:px-24",
         textura && "textura-geometrica relative",
         className,
       )}

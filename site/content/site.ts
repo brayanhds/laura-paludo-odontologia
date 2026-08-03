@@ -18,6 +18,25 @@ export const SECTIONS = [
 
 export type SectionId = (typeof SECTIONS)[number]["id"];
 
+/**
+ * O menu não espelha mais o `SECTIONS`: uma entrada pode apontar para uma
+ * seção da home (`secao`) ou para uma página própria (`href`). `SECTIONS`
+ * continua sendo a lista do slider — mexer nele muda o que a home mostra.
+ *
+ * Para transformar um item em página: trocar `secao` por `href`.
+ */
+export type MenuItem =
+  | { label: string; secao: SectionId }
+  | { label: string; href: string };
+
+export const MENU: MenuItem[] = [
+  { label: "Início", href: "/" },
+  { label: "Nossa equipe", href: "/equipe" },
+  { label: "Nosso consultório", href: "/consultorio" },
+  { label: "Serviços", href: "/servicos" },
+  { label: "Contato", href: "/contato" },
+];
+
 export const clinica = {
   nome: "Laura Paludo",
   assinatura: "odontologia especializada",
@@ -136,11 +155,30 @@ export const resultados = {
     { valor: "[RESULTADO 3]", descricao: "[DESCRIÇÃO DO RESULTADO 3]" },
   ],
   cta: { label: "Avalie o seu caso", href: "https://wa.me/5554997063411" },
-  imagem: {
-    src: "/imagens/resultados/resultado-01-corrigido.jpg",
-    alt: "Antes e depois de um tratamento de estética do sorriso, em close da boca",
-    objectPosition: "center",
-  },
+  // Casos reais, em close da boca — nunca o rosto, conforme o design-guide.
+  // Em cada foto o antes fica em cima e o depois embaixo.
+  fotos: [
+    {
+      src: "/imagens/resultados/resultado-01-corrigido.jpg",
+      alt: "Antes e depois de reabilitação estética: dentes escurecidos e desalinhados acima, sorriso reconstruído abaixo",
+      objectPosition: "center",
+    },
+    {
+      src: "/imagens/resultados/resultado-02.jpg",
+      alt: "Antes e depois de tratamento estético: dentes manchados e desgastados acima, forma e cor uniformizadas abaixo",
+      objectPosition: "center",
+    },
+    {
+      src: "/imagens/resultados/resultado-03.jpg",
+      alt: "Antes e depois de reabilitação: dentes desgastados e amarelados acima, arcada reconstruída abaixo",
+      objectPosition: "center",
+    },
+    {
+      src: "/imagens/resultados/resultado-04.jpg",
+      alt: "Antes e depois de estética do sorriso: dentes com tons desiguais acima, cor e formato harmonizados abaixo",
+      objectPosition: "center",
+    },
+  ],
 };
 
 export const depoimentos = {

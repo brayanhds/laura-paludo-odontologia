@@ -3,12 +3,12 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { Counter } from "@/components/ui/Counter";
+import { PhotoCarousel } from "@/components/ui/PhotoCarousel";
 import {
   Kicker,
   Prose,
   SectionTitle,
   SplitContent,
-  SplitMedia,
   SplitSection,
 } from "@/components/ui/Split";
 import { resultados } from "@/content/site";
@@ -51,10 +51,10 @@ export function Resultados() {
         </div>
       </SplitContent>
 
-      <SplitMedia
-        src={resultados.imagem.src}
-        alt={resultados.imagem.alt}
-        objectPosition={resultados.imagem.objectPosition}
+      <PhotoCarousel
+        fotos={resultados.fotos}
+        rotulo="Casos tratados na clínica"
+        emoldurado
       />
     </SplitSection>
   );

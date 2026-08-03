@@ -32,8 +32,10 @@ export function Header({
           rolagem normal ele fica no fluxo e sai de quadro junto com o topo. */}
       <header
         className={cn(
-          "pointer-events-none z-[var(--z-header)] flex items-start justify-between p-7 sm:p-9",
-          fixo ? "fixed inset-x-0 top-0" : "relative",
+          "pointer-events-none z-[var(--z-header)] flex items-start justify-between",
+          // Nas páginas internas a faixa é mais baixa: ela ocupa espaço real no
+          // fluxo, em vez de flutuar sobre a seção como na home.
+          fixo ? "fixed inset-x-0 top-0 p-7 sm:p-9" : "relative px-7 py-5 sm:px-9 sm:py-6",
         )}
       >
         <a
@@ -55,7 +57,7 @@ export function Header({
             width={64}
             height={64}
             preload
-            className="h-14 w-auto"
+            className={cn("w-auto", fixo ? "h-14" : "h-11")}
           />
         </a>
 
