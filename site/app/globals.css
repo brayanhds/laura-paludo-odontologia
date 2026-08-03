@@ -39,8 +39,10 @@
 /* Camadas de empilhamento, em um lugar só. */
 :root {
   --z-sidenav: 30;
-  --z-header: 40;
   --z-menu: 50;
+  /* Acima do menu de propósito: com o overlay aberto, o logo continua à vista
+     e o X segue clicável, em vez de sumirem sob o véu creme. */
+  --z-header: 60;
 }
 
 html {

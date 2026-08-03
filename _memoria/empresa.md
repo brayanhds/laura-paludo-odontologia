@@ -22,7 +22,7 @@ canal ativo hoje.
 
 | Pessoa | Função |
 |---|---|
-| Dra. Laura Paludo | Endodontia e Prótese (responsável) |
+| Dra. Laura Paludo | Endodontia e Prótese (responsável); harmonização facial |
 | Igor Lock Petroli | Implantes |
 | Verônica Notari | Ortodontia |
 | Douglas Ferla | Ortodontia |
@@ -53,7 +53,9 @@ canal ativo hoje.
   suave, tons neutros, respeito ao tempo da criança)
 - Cirurgias, com destaque para extração de siso
 - Endodontia e prótese
-- Botox e vale-presente / gift card de tratamentos
+- Harmonização facial, conduzida pela Dra. Laura — inclui botox. **Lista completa
+  de procedimentos: não informada** (pedir para a clínica antes de detalhar no site)
+- Vale-presente / gift card de tratamentos
 - Laserterapia
 
 ## Diferenciais que ela mesma comunica

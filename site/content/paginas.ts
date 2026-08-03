@@ -7,7 +7,7 @@ export const equipe = {
   cabecalho: {
     titulo: "Nossa equipe",
     texto:
-      "Onze pessoas, um especialista dedicado para cada área. É isso que permite tratar o seu caso sem encaminhar você para fora daqui.",
+      "Um especialista dedicado para cada área. Assim o seu tratamento acontece todo aqui, com a nossa equipe olhando para o mesmo planejamento.",
   },
 
   blocos: [
@@ -22,8 +22,9 @@ export const equipe = {
       imagem: {
         src: "/imagens/laura-paludo-hero.jpg",
         alt: "Dra. Laura Paludo em pé no consultório, de jaleco branco",
-        // Foto com a cabeça rente ao topo — ver a regra em identidade/design-guide.md.
-        objectPosition: "center top",
+        // Foto vertical num quadro 4:3: 40% da altura fica de fora. Em `top`
+        // sobrava teto demais; 16% sobe o enquadramento sem encostar na cabeça.
+        objectPosition: "center 16%",
       },
     },
   ],

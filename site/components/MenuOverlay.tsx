@@ -77,24 +77,27 @@ export function MenuOverlay({ aberto, onFechar, id, paraHome = false }: Props) {
 
       if (reduced) {
         gsap.set(scope.current, { opacity: aberto ? 1 : 0 });
-        gsap.set(links, { opacity: 1, y: 0 });
+        gsap.set(links, { opacity: 1, x: 0 });
         return;
       }
 
       if (aberto) {
         gsap
           .timeline()
+          // Entrada pela esquerda, um item de cada vez. O stagger é maior que a
+          // metade da duração, então dá para ver cada linha chegar sozinha.
           .fromTo(scope.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power3.out" })
           .fromTo(
             links,
-            { opacity: 0, y: 24 },
-            { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: "power3.out" },
+            { opacity: 0, x: -60 },
+            { opacity: 1, x: 0, duration: 0.55, stagger: 0.09, ease: "power3.out" },
             "-=0.2",
           );
       } else {
+        // Saída na mesma direção, do último para o primeiro.
         gsap
           .timeline()
-          .to(links, { opacity: 0, y: 24, duration: 0.25, stagger: { each: 0.04, from: "end" }, ease: "power3.out" })
+          .to(links, { opacity: 0, x: -60, duration: 0.25, stagger: { each: 0.04, from: "end" }, ease: "power3.in" })
           .to(scope.current, { opacity: 0, duration: 0.3, ease: "power3.out" }, "-=0.15");
       }
     },

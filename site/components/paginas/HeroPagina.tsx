@@ -16,7 +16,7 @@ export function HeroPagina({
 }: {
   titulo: string;
   texto: string;
-  fundo?: { src: string; veu?: string };
+  fundo?: { src: string; veu?: string; posicao?: string };
 }) {
   return (
     <div className="flex min-h-svh flex-col">
@@ -33,7 +33,9 @@ export function HeroPagina({
               sizes="100vw"
               preload
               // Ancorado abaixo do centro: sobe a foto dentro do quadro.
-              style={{ objectFit: "cover", objectPosition: "center 70%" }}
+              // `posicao` ajusta caso a caso, quando o recorte padrão joga
+              // alguma borda da foto em cima do texto.
+              style={{ objectFit: "cover", objectPosition: fundo.posicao ?? "center 70%" }}
             />
             {/* Véu leve: mantém a foto legível e ainda dá contraste ao texto. */}
             <div className={`absolute inset-0 ${fundo.veu ?? "bg-cream/45"}`} />

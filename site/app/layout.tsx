@@ -33,6 +33,13 @@ export const metadata: Metadata = {
     description: metadados.description,
   },
   icons: { icon: "/favicon.ico" },
+  /**
+   * O site ainda é uma demonstração: traz a marca, a foto e o nome dos
+   * profissionais da clínica, mas não foi aprovado por ela. Fica fora dos
+   * buscadores até isso acontecer — remover as duas linhas abaixo (e o
+   * `app/robots.ts`) no dia da publicação de verdade.
+   */
+  robots: { index: false, follow: false, nocache: true },
 };
 
 export default function RootLayout({

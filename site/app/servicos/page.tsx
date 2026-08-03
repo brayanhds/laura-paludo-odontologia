@@ -16,7 +16,14 @@ export const metadata: Metadata = {
 export default function Servicos() {
   return (
     <>
-      <HeroPagina titulo={cabecalho.titulo} texto={cabecalho.texto} />
+      <HeroPagina
+        titulo={cabecalho.titulo}
+        texto={cabecalho.texto}
+        // Recorte medido: a diagonal da foto cruzava o texto. No desktop a
+        // sobra é vertical (Y manda), no celular é horizontal (X manda) —
+        // por isso os dois eixos vão no extremo.
+        fundo={{ src: "/imagens/fundo-servicos.jpg", posicao: "100% 0%" }}
+      />
 
       <CorpoPagina>
         <div className="flex flex-col gap-24">

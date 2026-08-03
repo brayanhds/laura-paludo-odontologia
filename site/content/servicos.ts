@@ -181,6 +181,16 @@ export const blocos: BlocoServico[] = [
           "É o que resolve o dente lascado, a restauração antiga que escureceu e o pequeno defeito que aparece na foto.",
         ],
       },
+      {
+        // Pendente: a lista de procedimentos ainda não veio da clínica. Até
+        // chegar, o texto fala da abordagem e não nomeia procedimento — só o
+        // botox está registrado em _memoria/empresa.md, e um só não é lista.
+        rotulo: "Harmonização facial",
+        paragrafos: [
+          "Harmonização facial é o conjunto de procedimentos que cuidam do equilíbrio entre o sorriso e o rosto: proporção, contorno e expressão.",
+          "Quem conduz é a Dra. Laura, dentro do mesmo planejamento do seu tratamento odontológico. O que faz sentido para você sai da avaliação individual, e não de um pacote pronto.",
+        ],
+      },
     ],
   },
   {

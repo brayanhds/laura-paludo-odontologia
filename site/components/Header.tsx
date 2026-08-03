@@ -45,7 +45,12 @@ export function Header({
               ? undefined
               : (event) => {
                   event.preventDefault();
-                  irPara("inicio");
+                  // O logo fica visível com o menu aberto, então também precisa
+                  // fechá-lo. A espera evita o overlay saindo enquanto o slider
+                  // se move — mesma pausa usada nos links do menu.
+                  if (!aberto) return irPara("inicio");
+                  setAberto(false);
+                  window.setTimeout(() => irPara("inicio"), 320);
                 }
           }
           aria-label={`${clinica.nome} — ir para o início`}
@@ -69,7 +74,7 @@ export function Header({
           aria-controls={MENU_ID}
           aria-label={aberto ? "Fechar menu" : "Abrir menu"}
           className={cn(
-            "pointer-events-auto relative z-[var(--z-menu)] grid size-11 place-items-center",
+            "pointer-events-auto grid size-11 place-items-center",
             "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze",
           )}
         >
